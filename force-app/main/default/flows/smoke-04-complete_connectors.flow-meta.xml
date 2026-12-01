@@ -11,7 +11,7 @@
     <scheduledPaths>
       <name>Second_Schedule</name>
       <pathType>AsyncAfterCommit</pathType>
-      <connector><targetReference>Wait</targetReference></connector>
+      <connector><targetReference>Handler_B</targetReference></connector>
     </scheduledPaths>
   </start>
   <waits>
@@ -21,20 +21,20 @@
     <waitEvents>
       <name>Data_Ready</name>
       <label>Data ready</label>
-      <connector><targetReference>Handler_A</targetReference></connector>
+      <connector><targetReference>Handler_B</targetReference></connector>
     </waitEvents>
   </waits>
   <orchestratedStages>
     <name>Stage</name>
     <label>Stage</label>
     <connector><targetReference>Create</targetReference></connector>
-    <faultConnector><targetReference>Handler_A</targetReference></faultConnector>
+    <faultConnector><targetReference>Handler_B</targetReference></faultConnector>
   </orchestratedStages>
   <recordCreates>
     <name>Create</name>
     <label>Create</label>
     <connector><targetReference>Get</targetReference></connector>
-    <faultConnector><targetReference>Handler_A</targetReference></faultConnector>
+    <faultConnector><targetReference>Handler_B</targetReference></faultConnector>
     <inputAssignments><field>Name</field><value><stringValue>Sample</stringValue></value></inputAssignments>
     <object>Account</object>
   </recordCreates>
@@ -42,18 +42,18 @@
     <name>Get</name>
     <label>Get</label>
     <connector><targetReference>Finish_A</targetReference></connector>
-    <faultConnector><targetReference>Handler_A</targetReference></faultConnector>
+    <faultConnector><targetReference>Handler_B</targetReference></faultConnector>
     <object>Account</object>
   </recordLookups>
   <assignments>
     <name>Handler_A</name>
     <label>Handler A</label>
-    <connector><targetReference>Finish_A</targetReference></connector>
+    <connector><targetReference>Finish_B</targetReference></connector>
   </assignments>
   <assignments>
     <name>Handler_B</name>
     <label>Handler B</label>
-    <connector><targetReference>Finish_A</targetReference></connector>
+    <connector><targetReference>Finish_B</targetReference></connector>
   </assignments>
   <assignments><name>Finish_A</name><label>Finish A</label></assignments>
   <assignments><name>Finish_B</name><label>Finish B</label></assignments>
