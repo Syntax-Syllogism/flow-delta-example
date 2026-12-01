@@ -4,14 +4,14 @@
         <name>Charge_Renewal_Payment</name>
         <label>Charge Renewal Payment</label>
         <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationY>618</locationY>
         <actionName>GiftRenewalPayments</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Send_Renewal_Receipt</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>Schedule_Payment_Retry</targetReference>
+            <targetReference>Send_Renewal_Receipt</targetReference>
         </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
@@ -21,6 +21,7 @@
             </value>
         </inputParameters>
         <nameSegment>GiftRenewalPayments</nameSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>64.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
@@ -28,7 +29,7 @@
         <name>Renewal_Amount_Over_Threshold</name>
         <label>Renewal Amount Over Threshold</label>
         <locationX>182</locationX>
-        <locationY>338</locationY>
+        <locationY>498</locationY>
         <defaultConnector>
             <targetReference>Charge_Renewal_Payment</targetReference>
         </defaultConnector>
@@ -40,7 +41,7 @@
                 <leftValueReference>$Record.Renewal_Amount__c</leftValueReference>
                 <operator>GreaterThan</operator>
                 <rightValue>
-                    <numberValue>100.0</numberValue>
+                    <numberValue>250.0</numberValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -76,7 +77,7 @@
         <name>Get_Customer_Account</name>
         <label>Get Customer Account</label>
         <locationX>182</locationX>
-        <locationY>218</locationY>
+        <locationY>358</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Renewal_Amount_Over_Threshold</targetReference>
@@ -97,7 +98,7 @@
         <name>Flag_for_Manual_Approval</name>
         <label>Flag for Manual Approval</label>
         <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationY>618</locationY>
         <inputAssignments>
             <field>Needs_Approval__c</field>
             <value>
@@ -116,7 +117,7 @@
         <name>Schedule_Payment_Retry</name>
         <label>Schedule Payment Retry</label>
         <locationX>578</locationX>
-        <locationY>578</locationY>
+        <locationY>738</locationY>
         <inputAssignments>
             <field>Status__c</field>
             <value>
@@ -129,7 +130,7 @@
         <name>Send_Renewal_Receipt</name>
         <label>Send Renewal Receipt</label>
         <locationX>314</locationX>
-        <locationY>578</locationY>
+        <locationY>738</locationY>
         <inputAssignments>
             <field>Receipt_Sent__c</field>
             <value>
