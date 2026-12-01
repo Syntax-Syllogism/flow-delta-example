@@ -8,8 +8,8 @@
         <dataType>String</dataType>
         <expression>{!$Record.Name} + &apos; Jawn&apos;</expression>
     </formulas>
-    <interviewLabel>smoke-09-noop_save {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>smoke-09-noop_save</label>
+    <interviewLabel>smoke-10-noop_save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>smoke-10-noop_save</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>

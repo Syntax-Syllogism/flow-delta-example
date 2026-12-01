@@ -14,6 +14,13 @@
                 <elementReference>AddJawnToName</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Description</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>AddJawnToName</elementReference>
+            </value>
+        </assignmentItems>
     </assignments>
     <decisions>
         <name>Includes_Jawn</name>
@@ -43,8 +50,8 @@
         <dataType>String</dataType>
         <expression>{!$Record.Name} + &apos; Jawn&apos;</expression>
     </formulas>
-    <interviewLabel>smoke-07-modify_assignment {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>smoke-07-modify_assignment</label>
+    <interviewLabel>smoke-07-fault_path {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>smoke-07-fault_path</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -64,6 +71,27 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Children</name>
+        <label>Get Children</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Jawnify</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>Jawnify</name>
         <label>Jawnify</label>
@@ -84,7 +112,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Jawnify</targetReference>
+            <targetReference>Get_Children</targetReference>
         </connector>
         <object>Account</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
