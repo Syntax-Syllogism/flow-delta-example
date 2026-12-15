@@ -1,36 +1,12 @@
 <<<<<<< HEAD
 
-.history/
-.sfdx/
-.sf/
-.vscode/
 =======
 .sf/
 .sfdx/
 .vscode/
 .history/
 *.profile-meta.xml
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-<<<<<<< HEAD
->>>>>>> fdb9629 (first commit)
-=======
-
-<<<<<<< HEAD
->>>>>>> 93c7710 (smoke: seed fixture befores (20260609023824337))
-=======
-
-<<<<<<< HEAD
->>>>>>> 9eb547d (smoke: seed fixture befores (20260613123047988))
-=======
-
->>>>>>> 3cf68c8 (smoke: seed fixture befores (20260613131506494))
-=======
->>>>>>> 1a4c6c5 (smoke: seed fixture befores (20260613173402056))
-=======
->>>>>>> 06c4b16 (smoke: seed fixture befores (20260717020019115))
+>>>>>>> 1a4c6c52418345e4e05e2060765090895b22d11f
 
 # FlowDelta smoke output
 flow-delta-out/
