@@ -61,6 +61,7 @@ jobs:
           ARTIFACT_HMAC_KEY: ${{ secrets.ARTIFACT_HMAC_KEY }}
         run: node scripts/r2-publish.mjs flexipage-delta-out "$GITHUB_REPOSITORY/${{ github.event.number }}/$GITHUB_SHA" > flexipage-delta-out/urls.json
         continue-on-error: true
+      # Check both hosted View and native PR artifact links when the manifest is populated.
       - run: ./node_modules/.bin/flow-delta-github --in flow-delta-out --artifact-urls flow-delta-out/urls.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
