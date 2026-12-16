@@ -9,6 +9,9 @@ permissions:
 jobs:
   flowdelta:
     runs-on: ubuntu-latest
+    env:
+      AWS_REGION: auto
+      AWS_DEFAULT_REGION: auto
     steps:
       - uses: actions/checkout@v4
         with:
