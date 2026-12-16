@@ -28,7 +28,7 @@
         <expression>{!$Record.Name} + &apos; Jawn&apos;</expression>
     </formulas>
     <interviewLabel>smoke-01-add_node {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>smoke-01-add_node</label>
+    <label>smoke-01-add_node updated after rerun</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
