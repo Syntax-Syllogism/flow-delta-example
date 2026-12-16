@@ -43,6 +43,7 @@ jobs:
           path: flexipage-delta-out
       - name: Publish to R2 + sign
         env:
+          AWS_DEFAULT_REGION: auto
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -53,6 +54,7 @@ jobs:
         continue-on-error: true
       - name: Publish FlexiPage to R2 + sign
         env:
+          AWS_DEFAULT_REGION: auto
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
