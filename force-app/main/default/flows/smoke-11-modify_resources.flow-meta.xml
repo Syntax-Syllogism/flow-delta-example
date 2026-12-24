@@ -36,8 +36,8 @@
         <dataType>Date</dataType>
         <expression>TODAY() + 7</expression>
     </formulas>
-    <interviewLabel>smoke-10-modify_resources {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>smoke-10-modify_resources</label>
+    <interviewLabel>smoke-11-modify_resources {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>smoke-11-modify_resources</label>
     <processType>Flow</processType>
     <stages>
         <name>ReviewStage</name>
