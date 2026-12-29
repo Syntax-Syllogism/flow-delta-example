@@ -12,17 +12,17 @@
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <filterLogic>1 AND 2</filterLogic>
         <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Acme</stringValue>
-            </value>
-        </filters>
-        <filters>
             <field>Type</field>
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Customer</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Acme</stringValue>
             </value>
         </filters>
         <object>Account</object>
